@@ -18,6 +18,8 @@ agent_loop (root)                          gen_ai.operation.name=invoke_agent
 │        │  └─ <tool_name>
 │        └─ ...
 ```
+<img width="1276" height="920" alt="image" src="https://github.com/user-attachments/assets/821c29d3-4078-4719-a403-ded475e8ca6f" />
+
 
 Attributes follow [OTel GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
 (`gen_ai.*`) plus parallel `agent.*` names so worker-style SDK queries keep working.
