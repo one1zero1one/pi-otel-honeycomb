@@ -87,6 +87,23 @@ server-side** via `parent_span_id`. This is the mainstream pattern across
 [OpenInference / Phoenix](https://github.com/Arize-ai/openinference/blob/main/spec/semantic_conventions.md),
 and [Traceloop OpenLLMetry](https://www.traceloop.com/docs/openllmetry/contributing/semantic-conventions).
 
+## Compatibility — tested subagent packages
+
+The subagent linking mechanism above assumes **subprocess-isolated subagents** —
+each child runs in its own Node process, inherits `PI_TRACEPARENT` from the
+parent's env, and re-runs `session_start` on its own. Not every pi subagent
+package follows that model.
+
+| Package | Tool name | Process model | Trace correlation |
+|---|---|---|---|
+| [`pi-subagents`](https://www.npmjs.com/package/pi-subagents) (nicobailon) | `subagent` | Subprocess | Verified — parent and child stitch into one trace via `parent_span_id`. |
+| [`@tintinweb/pi-subagents`](https://www.npmjs.com/package/@tintinweb/pi-subagents) | `Agent` | In-process | **Not correlated.** Subagent spans land in Honeycomb but as separate root traces. |
+
+The in-process case is a known limitation, not a bug in either package — the
+extension's `PI_TRACEPARENT` propagation needs a forked child to read it, and
+the tool-name check on `"subagent"` doesn't match `"Agent"`. Tracking issue and
+design notes: [#1 — Trace correlation for in-process subagent packages](https://github.com/one1zero1one/pi-otel-honeycomb/issues/1).
+
 ## Bounded export flush — known limitation
 
 A child process that's `SIGKILL`'d mid-fetch loses in-flight spans. This is the same
