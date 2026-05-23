@@ -1,0 +1,36 @@
+{
+  "name": "pi-otel-honeycomb",
+  "version": "0.1.0",
+  "description": "OpenTelemetry tracing for pi-coding-agent → Honeycomb. Single-file extension with OTel GenAI semconv, subagent linking via W3C trace context, and direct child→backend OTLP export.",
+  "keywords": [
+    "pi",
+    "pi-coding-agent",
+    "opentelemetry",
+    "otel",
+    "honeycomb",
+    "tracing",
+    "observability",
+    "gen-ai",
+    "llm",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "Dani Radu <radu.daniel@gmail.com>",
+  "homepage": "https://github.com/one1zero1one/pi-otel-honeycomb",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/one1zero1one/pi-otel-honeycomb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/one1zero1one/pi-otel-honeycomb/issues"
+  },
+  "type": "module",
+  "files": [
+    "honeycomb-tracing.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=0.74.0"
+  }
+}
