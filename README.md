@@ -26,20 +26,21 @@ Attributes follow [OTel GenAI semantic conventions](https://opentelemetry.io/doc
 
 ## Install
 
-Add as a pi extension via the package system:
+Install it as a pi package from GitHub. From your project dir:
 
 ```bash
-# from your project's .pi/npm/ dir
-npm install pi-otel-honeycomb
+pi install -l git:github.com/one1zero1one/pi-otel-honeycomb
 ```
 
-Then enable it in `.pi/settings.json`:
+This adds the package to `.pi/settings.json`:
 
 ```json
 {
-  "packages": ["npm:pi-otel-honeycomb"]
+  "packages": ["git:github.com/one1zero1one/pi-otel-honeycomb"]
 }
 ```
+
+The package is not on npm.
 
 Or drop the file directly into `.pi/extensions/` (single-file install — no npm needed):
 

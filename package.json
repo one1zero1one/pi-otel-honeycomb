@@ -1,8 +1,9 @@
 {
   "name": "pi-otel-honeycomb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OpenTelemetry tracing for pi-coding-agent → Honeycomb. Single-file extension with OTel GenAI semconv, subagent linking via W3C trace context, and direct child→backend OTLP export.",
   "keywords": [
+    "pi-package",
     "pi",
     "pi-coding-agent",
     "opentelemetry",
@@ -32,5 +33,10 @@
   ],
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": ">=0.74.0"
+  },
+  "pi": {
+    "extensions": [
+      "./honeycomb-tracing.ts"
+    ]
   }
 }
